@@ -13,9 +13,4 @@ class Scope:
         self._values[name] = value
 
     def get(self, name: Token) -> Any:
-        try:
-            return self._values[name.lexeme]
-        except KeyError:
-            if self._parent is not None:
-                return self._parent.get(name)
-            raise EvalError(name, f"name {name.lexeme!r} is not defined") from None
+        pass
