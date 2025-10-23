@@ -52,10 +52,6 @@ class Interpreter(NodeVisitor[Any]):
         value = self.evaluate(stmt.value)
         self._scope.assign(name, value)
 
-    def execute_Expression(self, stmt: Expression) -> None:
-        value = self.evaluate(stmt.expression)
-        print(stringify(value))
-
     def execute_Print(self, stmt: Print) -> None:
         value = self.evaluate(stmt.expression)
         print(stringify(value))
@@ -89,20 +85,6 @@ class Interpreter(NodeVisitor[Any]):
     def execute_Return(self, stmt: Return) -> None:
         value = self.evaluate(stmt.expr) if stmt.expr is not None else None
         raise ReturnExc(value)
-
-    def execute_Assert(self, stmt: Assert) -> None:
-        test = self.evaluate(stmt.test)
-
-        if is_truthy(test):
-            return
-
-        message = (
-            stringify(self.evaluate(stmt.message))
-            if stmt.message is not None
-            else "<assertion failed>"
-        )
-
-        raise EvalError(stmt.op, message)
 
     def execute_Block(self, stmt: Block) -> None:
         scope = Scope(self._scope)
