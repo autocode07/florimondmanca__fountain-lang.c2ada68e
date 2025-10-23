@@ -224,9 +224,9 @@ def tokenize(source: str) -> list[Token]:
         elif c.isdigit() and not peek().isalpha():
             readnumber()
         elif c.isalpha() or c == "_":
-            readidentifier()
-        else:
             raise TokenizeError(lineno, f"invalid character: {c!r}")
+        else:
+            readidentifier()
 
     while not done():
         start = current
