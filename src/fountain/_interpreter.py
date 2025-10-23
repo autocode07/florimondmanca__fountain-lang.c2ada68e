@@ -148,7 +148,7 @@ class Interpreter(NodeVisitor[Any]):
 
         if expr.op.type == TokenType.STAR:
             check_number_operands(expr.op, left, right)
-            return left * right
+            return right * left
 
         if expr.op.type == TokenType.SLASH:
             check_number_operands(expr.op, left, right)
