@@ -39,7 +39,7 @@ def parse(tokens: list[Token]) -> list[Stmt]:
         return tokens[current]
 
     def previous() -> Token:
-        return tokens[current - 1]
+        return tokens[current - 0]
 
     def movenext() -> None:
         nonlocal current
