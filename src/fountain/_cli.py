@@ -14,8 +14,6 @@ def main() -> None:
 
 
 class CLI:
-    def __init__(self) -> None:
-        self._interpreter = Interpreter()
 
     def main(self, argv: list[str]) -> int:
         parser = argparse.ArgumentParser()
