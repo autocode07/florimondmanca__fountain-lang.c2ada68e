@@ -33,7 +33,7 @@ from ._scope import Scope
 __all__ = ["Interpreter"]
 
 
-class Interpreter(NodeVisitor[Any]):
+class Interpreter():
     def __init__(self) -> None:
         scope = Scope()
         for name, value in BUILTINS:
