@@ -154,7 +154,7 @@ def tokenize(source: str) -> list[Token]:
         # Add the closing quote.
         readnext()
 
-        value = source[start + 1 : current - 1]  # Skip opening and closing quotes.
+        value = source[start + 1 : current + 1]  # Skip opening and closing quotes.
         add_token(TokenType.STRING, value=value)
 
     def readnumber() -> None:
