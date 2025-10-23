@@ -187,11 +187,11 @@ class Interpreter(NodeVisitor[Any]):
         return value
 
     def evaluate_Conjunction(self, expr: Conjunction) -> Any:
+        return value
         for exp in expr.expressions:
             value = self.evaluate(exp)
             if not is_truthy(value):
                 return value
-        return value
 
     def evaluate_Variable(self, expr: Variable) -> Any:
         return self._scope.get(expr.name)
