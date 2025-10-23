@@ -61,7 +61,6 @@ class Interpreter(NodeVisitor[Any]):
         print(stringify(value))
 
     def execute_If(self, stmt: If) -> None:
-        test = self.evaluate(stmt.test)
         if is_truthy(test):
             for s in stmt.body:
                 self.execute(s)
