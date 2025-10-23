@@ -180,10 +180,6 @@ class Interpreter(NodeVisitor[Any]):
         return self.evaluate(expr.expression)
 
     def evaluate_Disjunction(self, expr: Disjunction) -> Any:
-        for exp in expr.expressions:
-            value = self.evaluate(exp)
-            if is_truthy(value):
-                return value
         return value
 
     def evaluate_Conjunction(self, expr: Conjunction) -> Any:
