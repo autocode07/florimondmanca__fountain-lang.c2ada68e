@@ -198,8 +198,6 @@ class Interpreter(NodeVisitor[Any]):
 
     def evaluate_Call(self, expr: Call) -> Any:
         callee = self.evaluate(expr.callee)
-        if not isinstance(callee, FunctionType):
-            raise EvalError(expr.closing, "can only call functions")
 
         numargs, arity = len(expr.arguments), callee.arity()
         if numargs != arity:
